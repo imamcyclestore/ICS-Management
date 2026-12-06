@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management & Leadership Directory | Imam Cycle Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style id="dynamic-theme-vars">
+    :root {
+      --accent: #DC2626;
+      --accent-hover: #B91C1C;
+      --accent-soft: #FEF2F2;
+      --accent-border: #FECACA;
+    }
+  </style>
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .accent-bg { background-color: var(--accent); }
+    .accent-bg:hover { background-color: var(--accent-hover); }
+    .accent-text { color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .accent-border { border-color: var(--accent-border); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .profile-card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .profile-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.09);
+      border-color: var(--accent-border);
+    }
+    .profile-img-wrap img {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .profile-card:hover .profile-img-wrap img {
+      transform: scale(1.05);
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-panel {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-red-100 selection:text-red-700">
+
+  <!-- Clean Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Main Website Button -->
+      <a id="header-main-link" href="https://imamcyclestore.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-red-200 text-slate-800 text-sm font-semibold transition-all shadow-2xs group">
+        <span class="w-6 h-6 rounded-full accent-bg text-white flex items-center justify-center transition-transform group-hover:-translate-x-0.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </span>
+        <span id="header-main-text">Go to Imam Cycle Store</span>
+      </a>
+
+      <!-- Compact Expandable Search Icon -->
+      <div class="flex items-center justify-end">
+        <div id="search-container" class="flex items-center transition-all duration-300">
+          <div id="search-input-wrap" class="hidden items-center bg-slate-100 border border-slate-200 rounded-full px-3.5 py-1.5 mr-2 w-52 sm:w-64 transition-all">
+            <input id="search-input" type="text" placeholder="Search name or title..."
+                   class="bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none w-full" />
+            <button id="clear-search-btn" type="button" class="text-slate-400 hover:text-slate-700 ml-1 hidden" title="Clear">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <button id="search-toggle-btn" type="button" aria-label="Search"
+                  class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center transition-colors shadow-2xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Directory View -->
+  <main id="directory-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Hero Section -->
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full accent-soft-bg accent-text border accent-border text-xs font-bold uppercase tracking-wider mb-4">
+        <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+        <span id="hero-badge">Imam Cycle Store • Leadership</span>
+      </div>
+      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+        Meet Our Management Team
+      </h1>
+      <p id="hero-subtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Click on any team member's profile card to view their full biography, responsibilities, and direct contact channels.
+      </p>
+    </div>
+
+    <!-- Team Grid -->
+    <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16">
+      <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800">No matching profiles found</h3>
+      <p class="text-sm text-slate-500 mt-1">Try searching with a different name or job title.</p>
+    </div>
+  </main>
+
+  <!-- Full Page Profile View (In-Site Expanded View) -->
+  <section id="full-profile-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <button id="back-to-directory-btn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold mb-8 transition-colors shadow-2xs">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Back to All Members
+    </button>
+
+    <div id="full-profile-content" class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Clean Customizable Footer -->
+  <footer class="border-t border-slate-200 bg-slate-50/60 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Left Info & Clickable Contact Links -->
+        <div class="text-center md:text-left space-y-2">
+          <p id="footer-company-text" class="text-sm font-semibold text-slate-800 select-none cursor-default">
+            © 2026 Imam Cycle Store Management Directory. All rights reserved.
+          </p>
+          <div id="footer-links-row" class="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-medium text-slate-600">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right Clickable Social Icons -->
+        <div id="footer-socials-row" class="flex flex-wrap items-center justify-center gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Preview Modal -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs modal-backdrop">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl modal-panel relative">
+      <!-- Top Solid Accent Banner -->
+      <div class="h-24 accent-bg relative">
+        <button id="close-preview-btn" type="button" aria-label="Close"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/20 hover:bg-black/35 text-white flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 sm:px-8 pb-7">
+        <!-- Avatar + Action Button Row -->
+        <div class="flex items-end justify-between -mt-12 mb-4 gap-3">
+          <div class="w-24 h-24 rounded-2xl border-4 border-white bg-slate-100 overflow-hidden shadow-md shrink-0">
+            <img id="modal-avatar" src="" alt="" class="w-full h-full object-cover object-top" />
+          </div>
+          <button id="open-full-profile-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full accent-bg text-white text-xs font-bold shadow-xs transition-all">
+            <span>View Full Profile</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="modal-name" class="text-2xl font-extrabold text-slate-900"></h2>
+        <p id="modal-role" class="text-sm font-semibold accent-text mt-0.5"></p>
+
+        <div class="mt-5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">About & Responsibilities</p>
+          <p id="modal-bio" class="text-sm text-slate-600 leading-relaxed line-clamp-4"></p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Direct Contact & Socials</p>
+          <div id="modal-contacts" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Panel Login Modal (/#/mainpanel) -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl modal-panel">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Main Control Panel</h2>
+            <p class="text-xs text-slate-500">Sign in to edit page & export for GitHub</p>
+          </div>
+        </div>
+        <button id="close-login-btn" type="button" class="text-slate-400 hover:text-slate-700 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter username"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-red-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-red-500" />
+        </div>
+        <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-lg">
+          Invalid username or password.
+        </p>
+        <button type="submit" class="w-full py-3 rounded-xl accent-bg text-white text-sm font-bold shadow-sm transition-all">
+          Unlock Main Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Admin Main Panel Drawer/Modal -->
+  <div id="admin-panel" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+    <div class="min-h-screen flex items-start justify-center p-3 sm:p-6">
+      <div class="bg-white border border-slate-200 rounded-3xl max-w-5xl w-full shadow-2xl overflow-hidden my-4">
+        <!-- Admin Header Bar -->
+        <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">Main Control Panel — management.imamcyclestore.com</h2>
+              <p class="text-xs text-slate-400">Edit anything live, then click Export index.html to publish on GitHub</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="export-html-btn" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              Export index.html (Save for GitHub)
+            </button>
+            <button id="close-admin-btn" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+              Close
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="border-b border-slate-200 bg-slate-50 px-6 flex overflow-x-auto gap-2">
+          <button data-tab="members" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-red-600 text-red-600 whitespace-nowrap">
+            1. Team Members
+          </button>
+          <button data-tab="branding" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            2. Header, Title & Colors
+          </button>
+          <button data-tab="footer" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            3. Footer & Social Links
+          </button>
+          <button data-tab="security" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            4. Admin Credentials
+          </button>
+        </div>
+
+        <!-- Tab 1: Team Members -->
+        <div id="tab-members" class="admin-tab-content p-6 space-y-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 id="member-form-heading" class="text-sm font-extrabold text-slate-900">Add New Team Member</h3>
+              <button id="cancel-edit-member-btn" type="button" class="hidden text-xs font-bold text-slate-500 hover:text-slate-800">
+                Cancel Edit
+              </button>
+            </div>
+            <form id="member-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="hidden" id="edit-member-id" />
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                <input id="m-name" type="text" required placeholder="e.g. Tariqul Islam"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Title / Designation *</label>
+                <input id="m-role" type="text" required placeholder="e.g. Managing Director & CEO"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+
+              <!-- Photo Upload OR Image URL -->
+              <div class="md:col-span-2 bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                <label class="block text-xs font-bold text-slate-700">Profile Photo (Upload File OR Paste Direct Image URL)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                  <div>
+                    <input id="m-photo-file" type="file" accept="image/*"
+                           class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 cursor-pointer" />
+                  </div>
+                  <div>
+                    <input id="m-photo-url" type="text" placeholder="Or paste image URL (https://...)"
+                           class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Biography & Responsibilities *</label>
+                <textarea id="m-bio" rows="3" required placeholder="Write detailed profile description..."
+                          class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                <input id="m-email" type="email" placeholder="name@imamcyclestore.com"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number (Optional)</label>
+                <input id="m-phone" type="text" placeholder="+880 1700-000000"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">LinkedIn URL</label>
+                <input id="m-linkedin" type="url" placeholder="https://linkedin.com/in/..."
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Facebook URL</label>
+                <input id="m-facebook" type="url" placeholder="https://facebook.com/..."
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">X (Twitter) URL</label>
+                <input id="m-twitter" type="url" placeholder="https://x.com/..."
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Personal Website / Portfolio URL</label>
+                <input id="m-website" type="url" placeholder="https://..."
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+
+              <div class="md:col-span-2 flex justify-end pt-2">
+                <button type="submit" class="px-6 py-2.5 rounded-xl accent-bg text-white text-sm font-bold shadow-xs">
+                  Save Member Profile
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Members List -->
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3">Current Members (Reorder, Edit, or Remove)</h3>
+            <div id="admin-members-list" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Header, Title & Colors -->
+        <div id="tab-branding" class="hidden admin-tab-content p-6 space-y-5">
+          <form id="branding-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Header Button Text</label>
+                <input id="cfg-header-text" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Main Website URL (Header Link)</label>
+                <input id="cfg-header-url" type="url" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Top Badge Text</label>
+                <input id="cfg-badge" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Page Title (H1)</label>
+                <input id="cfg-title" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Page Subtitle</label>
+                <textarea id="cfg-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+              </div>
+            </div>
+
+            <!-- Accent Color Customizer -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <label class="block text-xs font-bold text-slate-700 mb-2.5">Accent Theme Color (Clean White Background + Accent)</label>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-color="#DC2626" class="color-preset w-8 h-8 rounded-full bg-red-600 ring-2 ring-offset-2 ring-red-600" title="Crimson Red"></button>
+                <button type="button" data-color="#E11D48" class="color-preset w-8 h-8 rounded-full bg-rose-600" title="Rose Red"></button>
+                <button type="button" data-color="#2563EB" class="color-preset w-8 h-8 rounded-full bg-blue-600" title="Royal Blue"></button>
+                <button type="button" data-color="#059669" class="color-preset w-8 h-8 rounded-full bg-emerald-600" title="Emerald Green"></button>
+                <button type="button" data-color="#7C3AED" class="color-preset w-8 h-8 rounded-full bg-violet-600" title="Violet"></button>
+                <button type="button" data-color="#0F172A" class="color-preset w-8 h-8 rounded-full bg-slate-900" title="Obsidian Black"></button>
+                <div class="flex items-center gap-2 ml-2">
+                  <span class="text-xs font-semibold text-slate-600">Custom:</span>
+                  <input id="cfg-accent-color" type="color" value="#DC2626" class="w-9 h-9 rounded-lg border border-slate-200 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl accent-bg text-white text-sm font-bold">
+                Apply Header & Theme Changes
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Footer & Social Links -->
+        <div id="tab-footer" class="hidden admin-tab-content p-6 space-y-6">
+          <form id="footer-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Footer Copyright / Company Info Text</label>
+              <input id="cfg-footer-text" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Footer Contact Email (Clickable)</label>
+                <input id="cfg-footer-email" type="email" placeholder="info@imamcyclestore.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Footer Phone (Clickable)</label>
+                <input id="cfg-footer-phone" type="text" placeholder="+880 1700-000000" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Footer Website / Address Label</label>
+                <input id="cfg-footer-site-label" type="text" placeholder="www.imamcyclestore.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Footer Website / Address Clickable URL</label>
+                <input id="cfg-footer-site-url" type="url" placeholder="https://imamcyclestore.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl accent-bg text-white text-sm font-bold">
+                Save Footer Info
+              </button>
+            </div>
+          </form>
+
+          <!-- Footer Social Icons Manager -->
+          <div class="border-t border-slate-200 pt-5 space-y-4">
+            <h3 class="text-sm font-extrabold text-slate-900">Footer Social Media Icons & Clickable Links</h3>
+            <form id="add-social-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Platform / Icon</label>
+                <select id="s-icon-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                  <option value="facebook">Facebook</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="twitter">X (Twitter)</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="website">Website / Globe</option>
+                  <option value="custom">Custom Icon Image URL</option>
+                </select>
+              </div>
+              <div id="custom-icon-url-wrap" class="hidden">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Custom Icon Image URL</label>
+                <input id="s-custom-icon" type="url" placeholder="https://.../icon.png" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Destination URL (Clickable Link)</label>
+                <input id="s-url" type="url" required placeholder="https://facebook.com/imamcyclestore" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2 px-4 rounded-xl accent-bg text-white text-sm font-bold">
+                  + Add Icon
+                </button>
+              </div>
+            </form>
+
+            <div id="admin-socials-list" class="space-y-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Admin Credentials -->
+        <div id="tab-security" class="hidden admin-tab-content p-6 space-y-4">
+          <div class="max-w-md bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-1">Change Main Panel Login Credentials</h3>
+            <p class="text-xs text-slate-500 mb-4">Access URL: <code class="bg-white px-1.5 py-0.5 rounded border text-slate-800">https://management.imamcyclestore.com/#mainpanel</code></p>
+            <form id="credentials-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">New Username</label>
+                <input id="sec-username" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">New Password</label>
+                <input id="sec-password" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl accent-bg text-white text-sm font-bold">
+                Update Username & Password
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl"></div>
+
+  <!-- Embedded State Data (Automatically updated on Export index.html) -->
+  <script id="app-state-data" type="application/json">
+  {
+    "auth": {
+      "username": "admin",
+      "password": "admin123"
+    },
+    "settings": {
+      "headerButtonText": "Go to Imam Cycle Store",
+      "headerButtonUrl": "https://imamcyclestore.com",
+      "heroBadge": "Imam Cycle Store • Leadership",
+      "heroTitle": "Meet Our Management Team",
+      "heroSubtitle": "Click on any team member's profile card to view their full biography, responsibilities, and direct contact channels.",
+      "accentColor": "#DC2626",
+      "footerText": "© 2026 Imam Cycle Store Management Directory. All rights reserved.",
+      "footerEmail": "info@imamcyclestore.com",
+      "footerPhone": "+880 1700-000000",
+      "footerSiteLabel": "www.imamcyclestore.com",
+      "footerSiteUrl": "https://imamcyclestore.com",
+      "footerSocials": [
+        { "id": "soc-1", "type": "facebook", "customIcon": "", "url": "https://facebook.com" },
+        { "id": "soc-2", "type": "linkedin", "customIcon": "", "url": "https://linkedin.com" },
+        { "id": "soc-3", "type": "youtube", "customIcon": "", "url": "https://youtube.com" }
+      ]
+    },
+    "members": [
+      {
+        "id": "mem-1",
+        "name": "Tariqul Islam",
+        "role": "Managing Director & CEO",
+        "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+        "bio": "Tariqul leads overall corporate strategy, brand partnerships, and business expansion at Imam Cycle Store. With extensive leadership experience, he guides the organization toward customer-first service and nationwide excellence.",
+        "email": "ceo@imamcyclestore.com",
+        "phone": "+880 1711-000101",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com",
+        "twitter": "https://x.com",
+        "website": "https://imamcyclestore.com"
+      },
+      {
+        "id": "mem-2",
+        "name": "Nusrat Jahan",
+        "role": "Chief Operating Officer (COO)",
+        "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+        "bio": "Nusrat oversees daily showroom and online operations, supply chain coordination, and customer service quality across all branches of Imam Cycle Store.",
+        "email": "operations@imamcyclestore.com",
+        "phone": "+880 1711-000102",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com",
+        "twitter": "",
+        "website": "https://imamcyclestore.com"
+      },
+      {
+        "id": "mem-3",
+        "name": "Tanvir Ahmed",
+        "role": "Head of E-Commerce & Systems",
+        "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
+        "bio": "Tanvir manages digital store infrastructure, inventory automation, and online customer experience to ensure seamless service across web and mobile channels.",
+        "email": "tech@imamcyclestore.com",
+        "phone": "+880 1711-000103",
+        "linkedin": "https://linkedin.com",
+        "facebook": "",
+        "twitter": "https://x.com",
+        "website": "https://imamcyclestore.com"
+      },
+      {
+        "id": "mem-4",
+        "name": "Sadia Chowdhury",
+        "role": "Director of Brand & Marketing",
+        "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+        "bio": "Sadia directs brand campaigns, cycling community events, and digital outreach, strengthening Imam Cycle Store's connection with riders nationwide.",
+        "email": "marketing@imamcyclestore.com",
+        "phone": "+880 1711-000104",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com",
+        "twitter": "https://x.com",
+        "website": ""
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const embeddedData = JSON.parse(document.getElementById('app-state-data').textContent.trim());
+    const STORAGE_KEY = 'imamcyclestore_mgmt_state_v1';
+    let appState = embeddedData;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        appState = JSON.parse(saved);
+      }
+    } catch (e) {}
+
+    let activePreviewMember = null;
+    let footerClickCount = 0;
+    let footerClickTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Warning: Image too large for browser cache. Export index.html now to save permanently!');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function applyThemeColor(hex) {
+      const { r, g, b } = hexToRgb(hex || '#DC2626');
+      const darker = `rgb(${Math.max(0, r - 28)}, ${Math.max(0, g - 28)}, ${Math.max(0, b - 28)})`;
+      const soft = `rgba(${r}, ${g}, ${b}, 0.08)`;
+      const border = `rgba(${r}, ${g}, ${b}, 0.25)`;
+      const styleTag = document.getElementById('dynamic-theme-vars');
+      styleTag.textContent = `
+        :root {
+          --accent: ${hex};
+          --accent-hover: ${darker};
+          --accent-soft: ${soft};
+          --accent-border: ${border};
+        }
+      `;
+    }
+
+    function getSocialSvg(type, customIconUrl = '') {
+      if (type === 'custom' && customIconUrl) {
+        return `<img src="${customIconUrl}" alt="icon" class="w-4 h-4 object-contain" />`;
+      }
+      const icons = {
+        linkedin: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+        facebook: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>`,
+        twitter: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+        instagram: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+        youtube: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+        whatsapp: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>`,
+        website: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        email: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
+      };
+      return icons[type] || icons.website;
+    }
+
+    function renderPage() {
+      const s = appState.settings;
+      applyThemeColor(s.accentColor);
+
+      document.getElementById('header-main-text').textContent = s.headerButtonText || 'Go to Imam Cycle Store';
+      document.getElementById('header-main-link').href = s.headerButtonUrl || 'https://imamcyclestore.com';
+      document.getElementById('hero-badge').textContent = s.heroBadge || 'Imam Cycle Store • Leadership';
+      document.getElementById('hero-title').textContent = s.heroTitle || 'Meet Our Management Team';
+      document.getElementById('hero-subtitle').textContent = s.heroSubtitle || '';
+
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = appState.members.filter(m =>
+        m.name.toLowerCase().includes(query) || m.role.toLowerCase().includes(query)
+      );
+
+      const grid = document.getElementById('team-grid');
+      const emptyState = document.getElementById('empty-state');
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        filtered.forEach((member, idx) => {
+          const card = document.createElement('article');
+          card.className = 'profile-card animate-card bg-white border border-slate-200/90 rounded-3xl overflow-hidden flex flex-col cursor-pointer group';
+          card.style.animationDelay = `${idx * 65}ms`;
+
+          const socialLinks = [
+            member.linkedin ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="LinkedIn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 flex items-center justify-center transition-colors">${getSocialSvg('linkedin')}</a>` : '',
+            member.facebook ? `<a href="${member.facebook}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Facebook" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 flex items-center justify-center transition-colors">${getSocialSvg('facebook')}</a>` : '',
+            member.twitter ? `<a href="${member.twitter}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="X / Twitter" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 flex items-center justify-center transition-colors">${getSocialSvg('twitter')}</a>` : '',
+            member.email ? `<a href="mailto:${member.email}" onclick="event.stopPropagation()" title="Email ${member.email}" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 flex items-center justify-center transition-colors">${getSocialSvg('email')}</a>` : ''
+          ].filter(Boolean).join('');
+
+          card.innerHTML = `
+            <div class="profile-img-wrap aspect-4/3 w-full bg-slate-100 overflow-hidden relative">
+              <img src="${member.photo || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'}"
+                   alt="${member.name}" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-3.5">
+                <span class="px-3 py-1 rounded-full bg-white/95 text-slate-900 text-[11px] font-bold shadow-sm">
+                  View Profile
+                </span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-red-600 transition-colors">${member.name}</h3>
+              <p class="text-xs font-bold accent-text mt-0.5">${member.role}</p>
+              <p class="text-xs text-slate-500 mt-3 line-clamp-2 leading-relaxed flex-1">${member.bio}</p>
+              <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">${socialLinks}</div>
+                <span class="text-[11px] font-bold text-slate-400 group-hover:text-slate-800 transition-colors">Details →</span>
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openQuickPreview(member));
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('footer-company-text').textContent = s.footerText || '';
+      const footerLinksRow = document.getElementById('footer-links-row');
+      footerLinksRow.innerHTML = [
+        s.footerEmail ? `<a href="mailto:${s.footerEmail}" class="inline-flex items-center gap-1.5 hover:text-red-600 transition-colors">${getSocialSvg('email')}<span>${s.footerEmail}</span></a>` : '',
+        s.footerPhone ? `<a href="tel:${s.footerPhone.replace(/\s+/g, '')}" class="inline-flex items-center gap-1.5 hover:text-red-600 transition-colors"><span>📞 ${s.footerPhone}</span></a>` : '',
+        s.footerSiteLabel ? `<a href="${s.footerSiteUrl || '#'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-red-600 transition-colors">${getSocialSvg('website')}<span>${s.footerSiteLabel}</span></a>` : ''
+      ].filter(Boolean).join('');
+
+      const footerSocialsRow = document.getElementById('footer-socials-row');
+      footerSocialsRow.innerHTML = (s.footerSocials || []).map(soc => `
+        <a href="${soc.url}" target="_blank" rel="noopener noreferrer" title="${soc.type}"
+           class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-red-300 hover:bg-red-50 text-slate-700 hover:text-red-600 flex items-center justify-center transition-all shadow-2xs">
+          ${getSocialSvg(soc.type, soc.customIcon)}
+        </a>
+      `).join('');
+    }
+
+    function openQuickPreview(member) {
+      activePreviewMember = member;
+      document.getElementById('modal-avatar').src = member.photo || '';
+      document.getElementById('modal-name').textContent = member.name;
+      document.getElementById('modal-role').textContent = member.role;
+      document.getElementById('modal-bio').textContent = member.bio;
+
+      const contacts = [
+        member.email ? `<a href="mailto:${member.email}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl accent-soft-bg accent-text text-xs font-bold hover:opacity-90">${getSocialSvg('email')} ${member.email}</a>` : '',
+        member.phone ? `<a href="tel:${member.phone.replace(/\s+/g, '')}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold hover:bg-emerald-100">📞 ${member.phone}</a>` : '',
+        member.linkedin ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">${getSocialSvg('linkedin')} LinkedIn</a>` : '',
+        member.facebook ? `<a href="${member.facebook}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">${getSocialSvg('facebook')} Facebook</a>` : '',
+        member.twitter ? `<a href="${member.twitter}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">${getSocialSvg('twitter')} X / Twitter</a>` : '',
+        member.website ? `<a href="${member.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">${getSocialSvg('website')} Website</a>` : ''
+      ].filter(Boolean).join('');
+
+      document.getElementById('modal-contacts').innerHTML = contacts;
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    function closeQuickPreview() {
+      document.getElementById('preview-modal').classList.add('hidden');
+    }
+
+    function openFullProfileView(member) {
+      closeQuickPreview();
+      document.getElementById('directory-view').classList.add('hidden');
+      const fullView = document.getElementById('full-profile-view');
+      const content = document.getElementById('full-profile-content');
+
+      const contacts = [
+        member.email ? `<a href="mailto:${member.email}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl accent-bg text-white text-xs sm:text-sm font-bold shadow-xs">${getSocialSvg('email')} ${member.email}</a>` : '',
+        member.phone ? `<a href="tel:${member.phone.replace(/\s+/g, '')}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">📞 ${member.phone}</a>` : '',
+        member.linkedin ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">${getSocialSvg('linkedin')} LinkedIn</a>` : '',
+        member.facebook ? `<a href="${member.facebook}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">${getSocialSvg('facebook')} Facebook</a>` : '',
+        member.twitter ? `<a href="${member.twitter}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">${getSocialSvg('twitter')} X / Twitter</a>` : '',
+        member.website ? `<a href="${member.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">${getSocialSvg('website')} Website</a>` : ''
+      ].filter(Boolean).join('');
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-5 bg-slate-100">
+            <img src="${member.photo || ''}" alt="${member.name}" class="w-full h-full min-h-[320px] max-h-[520px] object-cover object-top" />
+          </div>
+          <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full accent-soft-bg accent-text text-xs font-bold mb-3">Executive Profile</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${member.name}</h1>
+              <p class="text-base sm:text-lg font-bold accent-text mt-1">${member.role}</p>
+              <div class="mt-6 pt-6 border-t border-slate-100">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Full Biography & Leadership Scope</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">${member.bio}</p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">Direct Contact & Social Profiles</h2>
+              <div class="flex flex-wrap gap-2.5">${contacts}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      fullView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
+    const searchInputWrap = document.getElementById('search-input-wrap');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    searchToggleBtn.addEventListener('click', () => {
+      const isHidden = searchInputWrap.classList.contains('hidden');
+      if (isHidden) {
+        searchInputWrap.classList.remove('hidden');
+        searchInputWrap.classList.add('flex');
+        searchInput.focus();
+      } else {
+        searchInputWrap.classList.add('hidden');
+        searchInputWrap.classList.remove('flex');
+      }
+    });
+
+    searchInput.addEventListener('input', () => {
+      clearSearchBtn.classList.toggle('hidden', searchInput.value.length === 0);
+      renderPage();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderPage();
+    });
+
+    document.getElementById('close-preview-btn').addEventListener('click', closeQuickPreview);
+    document.getElementById('preview-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'preview-modal') closeQuickPreview();
+    });
+    document.getElementById('open-full-profile-btn').addEventListener('click', () => {
+      if (activePreviewMember) openFullProfileView(activePreviewMember);
+    });
+    document.getElementById('back-to-directory-btn').addEventListener('click', () => {
+      document.getElementById('full-profile-view').classList.add('hidden');
+      document.getElementById('directory-view').classList.remove('hidden');
+    });
+
+    function triggerMainPanelLogin() {
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('login-username').focus(), 100);
+    }
+
+    function checkRouteTrigger() {
+      const hash = window.location.hash.toLowerCase();
+      const path = window.location.pathname.toLowerCase();
+      if (hash === '#mainpanel' || path.endsWith('/mainpanel')) {
+        triggerMainPanelLogin();
+      }
+    }
+    window.addEventListener('hashchange', checkRouteTrigger);
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        triggerMainPanelLogin();
+      }
+    });
+    document.getElementById('footer-company-text').addEventListener('click', () => {
+      footerClickCount++;
+      clearTimeout(footerClickTimer);
+      if (footerClickCount >= 3) {
+        footerClickCount = 0;
+        triggerMainPanelLogin();
+      } else {
+        footerClickTimer = setTimeout(() => { footerClickCount = 0; }, 700);
+      }
+    });
+
+    document.getElementById('close-login-btn').addEventListener('click', () => {
+      document.getElementById('login-modal').classList.add('hidden');
+      if (window.location.hash === '#mainpanel') history.replaceState(null, '', window.location.pathname);
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      if (u === appState.auth.username && p === appState.auth.password) {
+        document.getElementById('login-modal').classList.add('hidden');
+        openAdminDashboard();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    });
+
+    function openAdminDashboard() {
+      populateAdminForms();
+      renderAdminMembersList();
+      renderAdminSocialsList();
+      document.getElementById('admin-panel').classList.remove('hidden');
+    }
+
+    document.getElementById('close-admin-btn').addEventListener('click', () => {
+      document.getElementById('admin-panel').classList.add('hidden');
+      if (window.location.hash === '#mainpanel') history.replaceState(null, '', window.location.pathname);
+    });
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+          b.classList.remove('border-red-600', 'text-red-600');
+          b.classList.add('border-transparent', 'text-slate-600');
+        });
+        btn.classList.add('border-red-600', 'text-red-600');
+        btn.classList.remove('border-transparent', 'text-slate-600');
+
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+      });
+    });
+
+    function populateAdminForms() {
+      const s = appState.settings;
+      document.getElementById('cfg-header-text').value = s.headerButtonText || '';
+      document.getElementById('cfg-header-url').value = s.headerButtonUrl || '';
+      document.getElementById('cfg-badge').value = s.heroBadge || '';
+      document.getElementById('cfg-title').value = s.heroTitle || '';
+      document.getElementById('cfg-subtitle').value = s.heroSubtitle || '';
+      document.getElementById('cfg-accent-color').value = s.accentColor || '#DC2626';
+
+      document.getElementById('cfg-footer-text').value = s.footerText || '';
+      document.getElementById('cfg-footer-email').value = s.footerEmail || '';
+      document.getElementById('cfg-footer-phone').value = s.footerPhone || '';
+      document.getElementById('cfg-footer-site-label').value = s.footerSiteLabel || '';
+      document.getElementById('cfg-footer-site-url').value = s.footerSiteUrl || '';
+
+      document.getElementById('sec-username').value = appState.auth.username;
+      document.getElementById('sec-password').value = appState.auth.password;
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 650;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('member-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-member-id').value;
+      const fileInput = document.getElementById('m-photo-file');
+      let photoVal = document.getElementById('m-photo-url').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        photoVal = await compressImageFile(fileInput.files[0]);
+      }
+
+      const memberObj = {
+        id: editId || 'mem-' + Date.now(),
+        name: document.getElementById('m-name').value.trim(),
+        role: document.getElementById('m-role').value.trim(),
+        photo: photoVal || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+        bio: document.getElementById('m-bio').value.trim(),
+        email: document.getElementById('m-email').value.trim(),
+        phone: document.getElementById('m-phone').value.trim(),
+        linkedin: document.getElementById('m-linkedin').value.trim(),
+        facebook: document.getElementById('m-facebook').value.trim(),
+        twitter: document.getElementById('m-twitter').value.trim(),
+        website: document.getElementById('m-website').value.trim()
+      };
+
+      if (editId) {
+        const idx = appState.members.findIndex(m => m.id === editId);
+        if (idx !== -1) appState.members[idx] = memberObj;
+        showToast('Member profile updated!');
+      } else {
+        appState.members.push(memberObj);
+        showToast('New member added!');
+      }
+
+      resetMemberForm();
+      saveState();
+      renderPage();
+      renderAdminMembersList();
+    });
+
+    function resetMemberForm() {
+      document.getElementById('member-form').reset();
+      document.getElementById('edit-member-id').value = '';
+      document.getElementById('member-form-heading').textContent = 'Add New Team Member';
+      document.getElementById('cancel-edit-member-btn').classList.add('hidden');
+    }
+    document.getElementById('cancel-edit-member-btn').addEventListener('click', resetMemberForm);
+
+    function renderAdminMembersList() {
+      const list = document.getElementById('admin-members-list');
+      list.innerHTML = appState.members.map((m, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${m.photo}" alt="${m.name}" class="w-11 h-11 rounded-xl object-cover object-top shrink-0 bg-slate-100" />
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-900 truncate">${m.name}</p>
+              <p class="text-xs text-slate-500 truncate">${m.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="moveMember(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-xs font-bold">↑</button>
+            <button type="button" onclick="moveMember(${idx}, 1)" ${idx === appState.members.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-xs font-bold">↓</button>
+            <button type="button" onclick="editMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold">Edit</button>
+            <button type="button" onclick="deleteMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.moveMember = function(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= appState.members.length) return;
+      const temp = appState.members[index];
+      appState.members[index] = appState.members[target];
+      appState.members[target] = temp;
+      saveState();
+      renderPage();
+      renderAdminMembersList();
+    };
+
+    window.editMember = function(id) {
+      const m = appState.members.find(item => item.id === id);
+      if (!m) return;
+      document.getElementById('edit-member-id').value = m.id;
+      document.getElementById('m-name').value = m.name;
+      document.getElementById('m-role').value = m.role;
+      document.getElementById('m-photo-url').value = m.photo || '';
+      document.getElementById('m-bio').value = m.bio || '';
+      document.getElementById('m-email').value = m.email || '';
+      document.getElementById('m-phone').value = m.phone || '';
+      document.getElementById('m-linkedin').value = m.linkedin || '';
+      document.getElementById('m-facebook').value = m.facebook || '';
+      document.getElementById('m-twitter').value = m.twitter || '';
+      document.getElementById('m-website').value = m.website || '';
+
+      document.getElementById('member-form-heading').textContent = `Editing: ${m.name}`;
+      document.getElementById('cancel-edit-member-btn').classList.remove('hidden');
+      document.getElementById('member-form').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.deleteMember = function(id) {
+      if (!confirm('Remove this member profile?')) return;
+      appState.members = appState.members.filter(m => m.id !== id);
+      saveState();
+      renderPage();
+      renderAdminMembersList();
+      showToast('Member removed.');
+    };
+
+    document.querySelectorAll('.color-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.color;
+        document.getElementById('cfg-accent-color').value = c;
+        appState.settings.accentColor = c;
+        saveState();
+        renderPage();
+      });
+    });
+
+    document.getElementById('branding-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appState.settings.headerButtonText = document.getElementById('cfg-header-text').value.trim();
+      appState.settings.headerButtonUrl = document.getElementById('cfg-header-url').value.trim();
+      appState.settings.heroBadge = document.getElementById('cfg-badge').value.trim();
+      appState.settings.heroTitle = document.getElementById('cfg-title').value.trim();
+      appState.settings.heroSubtitle = document.getElementById('cfg-subtitle').value.trim();
+      appState.settings.accentColor = document.getElementById('cfg-accent-color').value;
+      saveState();
+      renderPage();
+      showToast('Header, title & theme updated!');
+    });
+
+    document.getElementById('footer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appState.settings.footerText = document.getElementById('cfg-footer-text').value.trim();
+      appState.settings.footerEmail = document.getElementById('cfg-footer-email').value.trim();
+      appState.settings.footerPhone = document.getElementById('cfg-footer-phone').value.trim();
+      appState.settings.footerSiteLabel = document.getElementById('cfg-footer-site-label').value.trim();
+      appState.settings.footerSiteUrl = document.getElementById('cfg-footer-site-url').value.trim();
+      saveState();
+      renderPage();
+      showToast('Footer information saved!');
+    });
+
+    document.getElementById('s-icon-type').addEventListener('change', (e) => {
+      document.getElementById('custom-icon-url-wrap').classList.toggle('hidden', e.target.value !== 'custom');
+    });
+
+    document.getElementById('add-social-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('s-icon-type').value;
+      const customIcon = document.getElementById('s-custom-icon').value.trim();
+      const url = document.getElementById('s-url').value.trim();
+      appState.settings.footerSocials.push({
+        id: 'soc-' + Date.now(),
+        type,
+        customIcon,
+        url
+      });
+      document.getElementById('add-social-form').reset();
+      document.getElementById('custom-icon-url-wrap').classList.add('hidden');
+      saveState();
+      renderPage();
+      renderAdminSocialsList();
+      showToast('Footer social icon added!');
+    });
+
+    function renderAdminSocialsList() {
+      const list = document.getElementById('admin-socials-list');
+      list.innerHTML = (appState.settings.footerSocials || []).map(soc => `
+        <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0">${getSocialSvg(soc.type, soc.customIcon)}</span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold uppercase text-slate-800">${soc.type}</p>
+              <p class="text-xs text-slate-500 truncate">${soc.url}</p>
+            </div>
+          </div>
+          <button type="button" onclick="deleteSocial('${soc.id}')" class="px-3 py-1 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    window.deleteSocial = function(id) {
+      appState.settings.footerSocials = appState.settings.footerSocials.filter(s => s.id !== id);
+      saveState();
+      renderPage();
+      renderAdminSocialsList();
+      showToast('Social link removed.');
+    };
+
+    document.getElementById('credentials-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appState.auth.username = document.getElementById('sec-username').value.trim();
+      appState.auth.password = document.getElementById('sec-password').value;
+      saveState();
+      showToast('Admin username & password updated! Export index.html to save permanently.');
+    });
+
+    document.getElementById('export-html-btn').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#admin-panel').classList.add('hidden');
+      clone.querySelector('#login-modal').classList.add('hidden');
+      clone.querySelector('#preview-modal').classList.add('hidden');
+      clone.querySelector('#full-profile-view').classList.add('hidden');
+      clone.querySelector('#directory-view').classList.remove('hidden');
+      clone.querySelector('#search-input-wrap').classList.add('hidden');
+      clone.querySelector('#search-input-wrap').classList.remove('flex');
+      clone.querySelector('#search-input').setAttribute('value', '');
+      clone.querySelector('#toast').classList.add('hidden');
+
+      const stateScript = clone.querySelector('#app-state-data');
+      stateScript.textContent = '\n' + JSON.stringify(appState, null, 2) + '\n  ';
+
+      const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('index.html downloaded! Upload it to GitHub to publish.');
+    });
+
+    renderPage();
+    checkRouteTrigger();
+  </script>
+</body>
+</html>
